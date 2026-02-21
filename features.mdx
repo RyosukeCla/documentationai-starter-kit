@@ -1,0 +1,115 @@
+---
+title: Core Features of U17g
+description: Explore the essential tools and functionalities in U17g for effective documentation management and collaboration.
+---
+
+## Overview
+
+U17g provides powerful tools to streamline your documentation workflow. You can structure content hierarchically, collaborate in real time, search efficiently, and embed rich media. These features help teams maintain organized, up-to-date docs without complexity.
+
+<Columns cols={2}>
+  <Card title="Document Structuring" icon="layout" href="#document-structuring">
+    Organize pages with folders, tags, and templates.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="#real-time-collaboration">
+    Edit together with live updates and comments.
+  </Card>
+  <Card title="Search and Filtering" icon="search" href="#search-filtering">
+    Find content quickly across your docs.
+  </Card>
+  <Card title="Media and Embeds" icon="image" href="#media-embeds">
+    Add images, videos, and code snippets seamlessly.
+  </Card>
+</Columns>
+
+## Document Structuring and Organization
+
+Build a clear hierarchy for your project docs using folders, subpages, and custom templates. You create nested structures to group related content, making navigation intuitive.
+
+<Steps>
+  <Step title="Create Folders" icon="folder">
+    Navigate to your workspace root. Click the `+` button and select `New Folder`. Name it `API Reference`.
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Inside the folder, create pages like `Endpoints` and `Authentication`. Use the page menu to set templates.
+  </Step>
+  <Step title="Apply Tags" icon="tag">
+    Edit page properties. Add tags like `api`, `internal` for better organization.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use templates for consistent formatting across similar pages.
+</Callout>
+
+## Real-time Collaboration Features
+
+Collaborate seamlessly with your team. Changes appear instantly, and you can discuss via inline comments or version history.
+
+<Tabs>
+  <Tab title="Live Editing" icon="edit-3">
+    Multiple users edit the same page simultaneously. Cursor indicators show who is active where.
+
+    ```mermaid
+    sequenceDiagram
+        Alice->>+U17g: Edit section
+        Bob->>+U17g: Edit header
+        U17g->>-Alice: Live update
+        U17g->>-Bob: Live update
+    ```
+  </Tab>
+  <Tab title="Comments" icon="message-circle">
+    Highlight text and add comments. Resolve threads as issues close.
+
+    <Expandable title="Advanced Permissions" default-open="false">
+      Set role-based access: viewers, editors, admins control who can edit.
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Search and Filtering Tools
+
+Locate any document quickly with full-text search and advanced filters. You search by keywords, tags, or authors, narrowing results in real time.
+
+| Feature | Description | Use Case |
+|---------|-------------|----------|
+| Full-text Search | Matches across titles, content, and metadata | Finding API examples |
+| Tag Filters | Narrow by custom labels | `api`, `changelog` |
+| Author Filter | View docs by contributor | Team-specific reviews |
+| Date Range | Recent changes only | Last week's updates |
+
+<Callout kind="info">
+  Pro tip: Combine filters for precise results, like `api` tag + last 7 days.
+</Callout>
+
+## Media and Embed Support
+
+Enhance your docs with images, videos, and interactive embeds. Drag-and-drop files or paste embed codes for iframes and code blocks.
+
+<CodeGroup tabs="Image Embed,Video Embed,Code Snippet">
+  ```markdown
+  ![Dashboard Screenshot](/images/dashboard.png)
+  ```
+  ```html
+  <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" width="560" height="315"></iframe>
+  ```
+  ```javascript
+  async function fetchData() {
+    const response = await fetch('https://api.example.com/users');
+    return response.json();
+  }
+  ```
+</CodeGroup>
+
+<Steps>
+  <Step title="Embed Media" icon="upload">
+    Drag files into the editor or use the `+` menu for embeds.
+  </Step>
+  <Step title="Customize" icon="settings">
+    Resize, align, or add captions via the media toolbar.
+  </Step>
+</Steps>
+
+<Expandable title="Supported Formats">
+  Images: PNG, JPG, SVG. Videos: MP4, YouTube/Vimeo embeds. Code: 50+ languages with syntax highlighting.
+</Expandable>

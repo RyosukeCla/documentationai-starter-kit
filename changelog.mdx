@@ -1,0 +1,132 @@
+---
+title: U17g Changelog
+description: Stay updated with the latest releases, features, and improvements in U17g.
+---
+
+## Recent Updates
+
+Track all U17g releases here. We release new versions regularly to add features, fix bugs, and improve performance. Check this page frequently or follow us on GitHub for notifications.
+
+<Callout kind="tip">
+Subscribe to our GitHub releases at <a href="https://github.com/u17g/u17g/releases" target="_blank">github.com/u17g/u17g</a> to get instant updates on new versions.
+</Callout>
+
+<Columns cols={2}>
+  <Card title="Upgrade Guide" icon="upload" href="/quickstart">
+    Follow our step-by-step upgrade process.
+  </Card>
+  <Card title="Contribute" icon="github" href="https://github.com/u17g/u17g" target="_blank">
+    Found a bug? Submit a pull request.
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documents
+- Introduced advanced search with full-text indexing
+- New template gallery for quick project setup
+
+## Improvements
+
+- Enhanced performance for large documentation sites
+- Better mobile responsiveness across all pages
+
+## Bug Fixes
+
+- Fixed rendering issues with nested code blocks
+- Resolved authentication token refresh problems
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Markdown preview with live editing
+- Added custom domain support for documentation sites
+- Support for Mermaid diagrams in all code blocks
+
+## Bug Fixes
+
+- Corrected frontmatter parsing errors in MDX files
+- Fixed link validation for external URLs
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Initial release of U17g documentation platform
+- Full MDX support with custom components
+- Built-in deployment to Vercel and Netlify
+
+## Breaking Changes
+
+- Updated configuration format - migrate your `u17g.config.js`
+- Removed legacy YAML frontmatter support
+
+<Steps>
+  <Step title="Migrate Config" icon="settings">
+    
+````javascript
+// Old config
+module.exports = {
+  theme: 'default'
+}
+
+// New config (v1.0.0+)
+module.exports = {
+  theme: { name: 'default' }
+}
+````
+
+  </Step>
+  <Step title="Update Dependencies" icon="package">
+    
+````bash
+npm install u17g@latest
+````
+
+  </Step>
+</Steps>
+
+</Update>
+
+## How to Upgrade
+
+Upgrading U17g is straightforward. Follow these steps to get the latest version.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+    Create a backup of your current documentation.
+  </Step>
+  <Step title="Update Package" icon="upload">
+    
+<CodeGroup tabs="npm,yarn">
+````bash
+npm install u17g@latest
+````
+````bash
+yarn add u17g@latest
+````
+</CodeGroup>
+
+  </Step>
+  <Step title="Review Changelog" icon="book-open">
+    Check breaking changes above and update your config if needed.
+  </Step>
+  <Step title="Deploy" icon="rocket">
+    Redeploy your site to see the updates.
+  </Step>
+</Steps>
+
+<Callout kind="info">
+For enterprise users, contact support@u17g.com for assisted upgrades.
+</Callout>
+
+<Expandable title="Full Version History" default-open="false">
+View older releases on our GitHub repository. We maintain detailed notes for every minor and patch release.
+</Expandable>

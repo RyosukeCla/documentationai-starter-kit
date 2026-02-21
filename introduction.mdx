@@ -1,0 +1,111 @@
+---
+title: Introduction to U17g
+description: Discover U17g, a versatile documentation platform designed for organizing and managing project documentation efficiently.
+---
+
+<Callout kind="info" title="Starter Kit Template">
+  This documentation was generated as a starter kit template based on your brand. Please review and customize the content to accurately reflect your product's features, APIs, and capabilities.
+</Callout>
+
+## Overview
+
+U17g provides a centralized space for your project documentation. You organize content into structured pages, collaborate with teams, and keep everything up-to-date. Access your docs from anywhere with intuitive search and navigation.
+
+Target users include developers, product managers, and technical writers who need efficient knowledge management. Use cases range from API references and user guides to onboarding materials and release notes.
+
+## Key Features
+
+U17g stands out with powerful tools for documentation management.
+
+<Columns cols={3}>
+  <Card title="Structured Pages" icon="book-open" href="#structured-pages">
+    Create hierarchical pages with MDX support for interactive components.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Real-time editing and version history for team workflows.
+  </Card>
+  <Card title="Search & Navigation" icon="search" href="#search">
+    Full-text search and sidebar navigation for quick access.
+  </Card>
+</Columns>
+
+These features help you maintain comprehensive, user-friendly documentation.
+
+## Quick Start
+
+Get started with U17g in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your account at `https://app.u17g.com/register`.
+  </Step>
+  <Step title="Create Workspace" icon="folder-plus">
+    Set up a new workspace for your project.
+  </Step>
+  <Step title="Add First Page" icon="plus">
+    Click "New Page" and start writing with the MDX editor.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Save and share your live documentation link.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Embed U17g docs in your app
+  import { U17gEmbed } from '@u17g/embed-sdk';
+
+  const embed = new U17gEmbed({
+    workspaceId: 'your-workspace-id',
+    pageId: 'your-page-id'
+  });
+  embed.render('#docs-container');
+  ```
+  ```python
+  # Python example for API integration
+  import requests
+
+  response = requests.get(
+    'https://api.u17g.com/v1/workspaces/your-workspace/pages',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'}
+  )
+  print(response.json())
+  ```
+</CodeGroup>
+
+## Navigation Guide
+
+Explore the documentation structure to find what you need.
+
+<Tabs>
+  <Tab title="Core Guides" icon="book">
+    Start with [Quickstart](/quickstart) for setup, then [Authentication](/authentication) for secure access.
+  </Tab>
+  <Tab title="Advanced" icon="code">
+    Dive into [Guides](/guides) for best practices and [Changelog](/changelog) for updates.
+  </Tab>
+</Tabs>
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first workspace.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Customize your sidebar navigation in workspace settings for personalized access.
+</Callout>
+
+## Target Users and Use Cases
+
+You benefit most if you manage technical documentation for software projects. Developers document APIs, PMs create user guides, and teams collaborate on specs.
+
+<Expandable title="Common Use Cases" default-open="true">
+  - API documentation with interactive examples
+  - Internal wikis for engineering teams
+  - Customer-facing help centers
+  - Onboarding and training materials
+</Expandable>

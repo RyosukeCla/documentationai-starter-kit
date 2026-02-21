@@ -1,0 +1,152 @@
+---
+title: Integrations with U17g
+description: Connect U17g to external tools and services to streamline your documentation workflow and enhance productivity.
+---
+
+## Overview
+
+Integrate U17g with your favorite tools to automate workflows, sync content, and extend functionality. You can connect third-party apps, set up webhooks for real-time updates, import or export documents in common formats, and build custom solutions using the API.
+
+<Callout kind="tip">
+Explore the integration directory to find pre-built connections, or use webhooks and the API for custom setups.
+</Callout>
+
+## Third-Party App Connections
+
+U17g supports seamless connections with popular productivity tools. Use the integrations dashboard at `https://dashboard.example.com/integrations` to enable them.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://dashboard.example.com/integrations/github">
+    Sync repositories with documentation spaces. Push changes trigger automatic updates.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://dashboard.example.com/integrations/slack">
+    Receive notifications for document changes and collaborate via channels.
+  </Card>
+  <Card title="Notion" icon="edit-3" href="https://dashboard.example.com/integrations/notion">
+    Import pages and keep content synchronized across platforms.
+  </Card>
+</Columns>
+
+## Webhook Configuration
+
+Set up webhooks to receive real-time events from U17g, such as document updates or user actions. This enables automation with tools like Zapier or custom scripts.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to `https://dashboard.example.com/settings/webhooks` and click "New Webhook".
+  </Step>
+  <Step title="Configure Events" icon="settings">
+    Select events like `document.updated` or `space.member_added`.
+  </Step>
+  <Step title="Add Endpoint" icon="link">
+    Enter your webhook URL, such as `https://your-webhook-url.com/u17g`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test event and verify the payload.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Example webhook handler
+  app.post('/u17g', (req, res) => {
+    const event = req.body;
+    if (event.type === 'document.updated') {
+      console.log(`Document ${event.data.id} updated`);
+    }
+    res.status(200).send('OK');
+  });
+  ```
+  ```python
+  # Example webhook handler
+  from flask import Flask, request
+
+  app = Flask(__name__)
+
+  @app.route('/u17g', methods=['POST'])
+  def webhook():
+      event = request.json
+      if event['type'] == 'document.updated':
+          print(f"Document {event['data']['id']} updated")
+      return 'OK', 200
+  ```
+</CodeGroup>
+
+## Import and Export Formats
+
+Import content from or export to standard formats to migrate documents effortlessly.
+
+<Tabs>
+  <Tab title="Markdown" icon="file-text">
+    Supports `.md` files with frontmatter. Upload via dashboard or API.
+    
+    ```bash
+    curl -X POST https://api.example.com/v1/import/markdown \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -F "file=@docs.md"
+    ```
+  </Tab>
+  <Tab title="HTML" icon="code">
+    Convert HTML pages to U17g spaces. Preserves styles and links.
+    
+    ```bash
+    curl -X POST https://api.example.com/v1/import/html \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -F "file=@page.html"
+    ```
+  </Tab>
+  <Tab title="PDF" icon="file-text">
+    Extract text from PDFs for editable documents.
+    
+    <Callout kind="info">
+      PDF import extracts text only; images require separate upload.
+    </Callout>
+  </Tab>
+</Tabs>
+
+## Custom Integrations with API
+
+Build tailored solutions using U17g's REST API at `https://api.example.com/v1`. Authenticate with `Authorization: Bearer YOUR_API_KEY`.
+
+<Expandable title="Advanced API Example" default-open="false">
+  Create a document programmatically.
+  
+  <Request tabs="cURL,JavaScript">
+    ```bash
+    curl -X POST https://api.example.com/v1/documents \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "title": "New Doc",
+        "content": "# Hello from API",
+        "spaceId": "space-123"
+      }'
+    ```
+    ```javascript
+    const response = await fetch('https://api.example.com/v1/documents', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer YOUR_API_KEY',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        title: 'New Doc',
+        content: '# Hello from API',
+        spaceId: 'space-123'
+      })
+    });
+    ```
+  </Request>
+</Expandable>
+
+```mermaid
+graph LR
+    A[U17g Event] --> B[Webhook/API Call]
+    B --> C[External Service]
+    C --> D[U17g Update]
+    style A fill:#3B82F6
+```
+
+<Callout kind="success">
+Ready to integrate? Start with the dashboard and expand to custom webhooks or API calls.
+</Callout>
